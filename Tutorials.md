@@ -1,5 +1,5 @@
-### Tutorial 1: Fetching online data
-### Tutorial 2: Exploring online data
-### Tutorial 3: Data collection
-### Tutorial 4: Analyzing beatmaps and replays
-### Tutorial 5: The dynamic environment
+### [Tutorial 1: Fetching online data](https://github.com/abraker95/ultimate_osu_analyzer/wiki/Fetching-online-data)
+### [Tutorial 2: Exploring online data](https://github.com/abraker95/ultimate_osu_analyzer/wiki/Exploring-online-data)
+### [Tutorial 3: Data collection](https://github.com/abraker95/ultimate_osu_analyzer/wiki/Data-collection)
+### [Tutorial 4: Analyzing beatmaps and replays](https://github.com/abraker95/ultimate_osu_analyzer/wiki/Analyzing-beatmaps-and-replays)
+### [Tutorial 5: The dynamic environment](https://github.com/abraker95/ultimate_osu_analyzer/wiki/The-dynamic-environment)
