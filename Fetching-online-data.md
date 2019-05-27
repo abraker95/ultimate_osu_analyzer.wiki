@@ -43,7 +43,7 @@ To get scores for the beatmap:
 
 ![](https://i.imgur.com/cfe75TI.png)
 
-Now to load and display the replay for saiyo:
+Now to load and display a replay:
 
 `load_replay(scores[7].get_replay_data_web())`
 
