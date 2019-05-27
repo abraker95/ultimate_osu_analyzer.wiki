@@ -1,0 +1,6 @@
+# The Ultimate osu! Analyzer wiki
+
+The Ultimate osu! Analyzer is a gui for mass analysis of data. It's been made with the intent to collect beatmaps and replays to analyze correlations between patterns and player performance.
+
+### Tutorials
+### Documentation
