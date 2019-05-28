@@ -106,7 +106,8 @@ The function from the first tutorial, `CmdOnline.get_latest_beatmapsets(gamemode
         "last_updated"      : "2019-05-20T18:39:11+00:00",
         "ranked"            : 1,
         "status"            : "ranked",
-        "url"               : "https:\/\/osu.ppy.sh\/beatmaps\/1985946","deleted_at":null
+        "url"               : "https:\/\/osu.ppy.sh\/beatmaps\/1985946",
+        "deleted_at"        : null
     }, ... ]
 }
 ```
