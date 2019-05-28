@@ -256,7 +256,7 @@ The following is a sample of WebScore data in JSON format:
 
 The `WebScore` object has functions which allow to get replay data and download it. There are actually two ways provided for doing that; one via api and one via web. The api method requires you to have your api key filled in. The web method requires you to have your username and password filled in. These can be filled in the `osu/online/login.py` file.
 
-In the previous tutorial we used the `get_replay_data_web` function. This function returns the contents of the beatmap how you would see it in an *.osr file. Refer to the documentation [here](https://osu.ppy.sh/help/wiki/osu!_File_Formats/Osr_(file_format)) for more information about the data in an *.osr file. The `get_replay_data_api` does the same thing, however I've noticed that sometimes replays are not available when using it. 
+In the previous tutorial we used the `get_replay_data_web` function. This function returns the contents of the beatmap how you would see it in an *.osr file. Refer to the documentation [here](https://osu.ppy.sh/help/wiki/osu!_File_Formats/Osr_(file_format)) for more information about the data in an *.osr file. The `get_replay_data_api` does the same thing, however I've noticed that sometimes replays are not available when using it. Both functions cache the replay data after fetching.
 
 The The `download_replay_web` and `download_replay_api` function download and save the replay data as an *.osr file in the specified directory. The name and extension of the replay file is automatically filled in.
 ```
