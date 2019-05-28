@@ -112,7 +112,7 @@ The function from the first tutorial, `CmdOnline.get_latest_beatmapsets(gamemode
 }
 ```
 
-We can use the this data to filter the beatmapsets we want to take a look at. For example, beatmapsets with large play counts have more than 50 scores. Since we can only get top 50 scores, this causes only perfect or near perfect plays to be available to us. It can be hard to analyze which parts of the map are hard if the players do them perfectly. So if we want to get beatmaps which have plays where the players are more likely to mess up, we need to get beatmaps with a lower play count. If we want to get all beatmapset with a play count below 2000, for example, we can do:
+We can use the this data to filter the beatmapsets we want to take a look at. For example, beatmapsets with large play counts have more than 50 scores. Since we can only get top 50 scores, this causes only perfect or near perfect plays to be available to us. It can be hard to analyze which parts of the map are hard if players do them perfectly. So if we want to get beatmaps which have plays where the players are more likely to mess up, we need to get beatmaps with a lower play count. If we want to get all beatmapset with a play count below 2000, for example, we can do:
 ```
 filtered_beatmapsets = [ beatmapset for beatmapset in beatmapsets if beatmapset.play_count < 2000 ]
 ```
