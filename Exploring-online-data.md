@@ -3,7 +3,7 @@ In this tutorial we will explore the data `WebBeatmapset`, `WebBeatmap`, and `We
 ***
 ## JSON to Object Converter
 
-The first thing that needs to be said about these structs is that they are generated from JSON data. They are extended from the base class located in `misc/util/json_obj.py` which converts JSON data into a Python object, albeit shallowly. This means that JSON data such as:
+The first thing that needs to be said about these objects is that they are generated from JSON data. They are extended from the base class located in `misc/util/json_obj.py` which converts JSON data into a Python object, albeit shallowly. This means that JSON data such as:
 
 ```
 {
