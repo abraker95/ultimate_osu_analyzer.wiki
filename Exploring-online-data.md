@@ -153,7 +153,7 @@ The following is a sample of WebBeatmapset data in JSON format:
 
 The `WebBeatmap` object has 3 functions: `get_beatmap_data`, `download_beatmap`, and `get_scores`. We used the `get_beatmap_data` function in the first tutorial. This function returns the contents of the beatmap how you would see it in an *.osu file. Refer to the documentation [here](https://osu.ppy.sh/help/wiki/osu!_File_Formats/Osu_(file_format)) for more information about the data in an *.osu file.
 
-The `download_beatmap` function downloads and saves the beatmap data as an *.osu file in the specified directory:
+The `download_beatmap` function downloads and saves the beatmap data as an *.osu file in the specified directory. The name and extension of the beatmap file is automatically filled in.
 ```
 beatmap.download_beatmap('C:\\Users\\abraker\\Documents\\osu_maps')
 ```
@@ -258,7 +258,7 @@ The `WebScore` object has functions which allow to get replay data and download 
 
 In the previous tutorial we used the `get_replay_data_web` function. This function returns the contents of the beatmap how you would see it in an *.osr file. Refer to the documentation [here](https://osu.ppy.sh/help/wiki/osu!_File_Formats/Osr_(file_format)) for more information about the data in an *.osr file. The `get_replay_data_api` does the same thing, however I've noticed that sometimes replays are not available when using it. 
 
-The The `download_replay_web` and `download_replay_api` function download and save the replay data as an *.osr file in the specified directory:
+The The `download_replay_web` and `download_replay_api` function download and save the replay data as an *.osr file in the specified directory. The name and extension of the replay file is automatically filled in.
 ```
 score.download_replay_web('C:\\Users\\abraker\\Documents\\osu_replays')
 score.download_replay_api('C:\\Users\\abraker\\Documents\\osu_replays')
