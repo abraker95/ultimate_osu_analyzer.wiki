@@ -67,7 +67,7 @@ Each file has a function that provides an entry point to deal with data. The fol
 
 For this section of the tutorial, we will visualize the player's hit and aim offsets.
 
-To start, let's go into the console tab and the map, replay, and score:
+To start, let's go into the console tab and get the map, replay, and score:
 ```
 map_data = StdMapData.get_aimpoint_data(get_beatmap().hitobjects)
 replay_data = get_replays()[0]
