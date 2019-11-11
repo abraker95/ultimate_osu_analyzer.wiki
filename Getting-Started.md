@@ -1,6 +1,6 @@
 This tutorial is going to run through downloading the app and getting it to run.
 
-You will need Python 3 to run this app. This has been tested with Python 3.7.3, however you can try your luck with other Python versions. You can download Python here: https://www.python.org/downloads/
+You will need Python 3 to run this app. This has been tested with Python 3.7.3, however you can try your luck with other Python 3 versions. You can download Python here: https://www.python.org/downloads/
 
 You will need to download the code for the app. You can do so by "Clone or download" button on the right of the main page:
 
