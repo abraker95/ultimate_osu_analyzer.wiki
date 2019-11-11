@@ -1,4 +1,4 @@
-This tutorial lists all the built-in functions available in the Embedded console.
+This lists all the built-in functions available in the Embedded console.
 
 ***
 ## Basic functions/variables
