@@ -6,7 +6,7 @@ Prior to starting this tutorial, make sure you put in your username and password
 
 First let's get a list of the latest ranked beatmapsets. These are the listing you would find [here](https://osu.ppy.sh/beatmapsets). For the purpose of this tutorial, we will fetch the latest ranked Standard maps, enumerated as 0.
 
-`beatmaps = CmdOnline.get_latest_beatmapsets(0)`
+`beatmapsets = CmdOnline.get_latest_beatmapsets(0)`
 
 This gives us a list of the 50 latest ranked beatmapsets. We can see the names of the beatmapsets by entering the variable we just assigned back into the console:
 
