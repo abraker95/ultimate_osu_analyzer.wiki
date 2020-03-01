@@ -25,6 +25,8 @@ This lists all the built-in functions available in the Embedded console.
 
 `CmdUtils.threaded(func, args)` - Runs function `func(args)` in a separate thread which won't block the GUI while it's running
 
+`CmdUtils.run_script(filename, globals, locals)` - Runs a python script from a file as if it was executed in the embedded console. Example usage: `CmdUtils.run_script('scripts/download_replays.py', globals(), locals())`
+
 `CmdUtils.print_numbered_list(lst)` - Takes a list of strings and numbers them
 
 `CmdUtils.export_csv(name, data)` - Exports 2D numpy data into csv file
@@ -33,7 +35,11 @@ This lists all the built-in functions available in the Embedded console.
 
 `CmdOnline.get_latest_beatmapsets(gamemode, status)` - Gets a list of WebBeatmapset objects representing the latest beatmapsets in with the specified MapStatus in GameMode.
 
-`CmdOnline.get_scores(beatmap_id, mode, name)` - Gets a list of WebScore objects representing the top 50 replays for the specified beatmap id in GameMode. Name is the name of the map.
+`def get_beatmap(beatmap_id)` - Downloads a beatmap file. `beatmap_id` is the ID of the beatmap difficulty
+
+`CmdOnline.get_scores(beatmap_id, mode, name)` - Gets a list of WebScore objects representing the top 50 replays for the specified beatmap id in GameMode. Name is the name of the map and is an optional parameter.
+
+`def get_scores_api(beatmap_id, mode, mods, name)` - Gets a JSON containing score data associated with beatmap difficulty. Name is the name of the map and is an optional parameter.
 
 `CmdOnline.get_scores_from_beatmap(beatmap)` - Provided a Beatmap object, gets a list of WebScore objects representing the top 50 replays
 
