@@ -1,4 +1,4 @@
-The replay analyzer can do much much more than simply load maps, replays and show you various things. It can do much more than allow you to write code in a built-in console. Often times when testing a formula various fixes to it need to be made. However, to do that you would need to restart the program for the changes to code to apply. The analyzer is made such that you can apply your code changes without restarting it, and that opens up new possibilities!
+The replay analyzer can do much much more than simply load maps, replays and show you various things. It can do much more than allow you to write code in a built-in console. Often times when testing a formula various fixes to it need to be made. However, to do that you would need to restart the program for changes to code to apply. The analyzer is made such that you can apply your code changes without restarting it, and that opens up new possibilities!
 
 We look at 3 things in this tutorial:
 - How this on-the-fly reloading works
