@@ -38,7 +38,7 @@ def speed_difficulty(hitobject_data=[]):
     return t[:], difficulty
 ```
 
-We return `t[1:]` so we can latter graph it to see what it looks like. Since we took the delta (difference between each value), there is one less value in the `dt` array which would be used to calculate difficulty. Let's say speed difficulty depends on how long the speed is sustained for, basically speed strains. Let's say the last 10 notes determine the speed difficulty. So we have:
+We return `t[1:]` so we can later graph it to see what it looks like. Since we took the delta (difference between each value), there is one less value in the `dt` array which would be used to calculate difficulty. Let's say speed difficulty depends on how long the speed is sustained for, basically speed strains. Let's say the last 10 notes determine the speed difficulty. So we have:
 ```
 difficulty = np.convolve(dt, np.ones(10), 'same')
 ```
