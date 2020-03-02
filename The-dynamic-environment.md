@@ -52,7 +52,7 @@ add_graph_2d_data('speed diff', speed_diff, temporal=True, plot_type=1)
 
 Now head over to the Graphs tab and see what it looks like. Try changing the number of hitobjects that get speed depends on, changing `np.ones(10)` to `np.ones(20)`, for example. Despite you doing this, the graph has not changed. That is because the data doesn't calculate on its own. You will have to run the `speed_difficulty` function again and add the graph again. This applies for every time you make a change in code.
 
-Even tho you are requiring to run the calculation over again, it still beats restarting the analyzer for every big or small code change. Do note not everything you change in the code will get applied, just the stuff that are pushed into the embedded console via `push_vars` function mentioned earlier.
+Even though you are requiring to run the calculation over again, it still beats restarting the analyzer for every big or small code change. Do note not everything you change in the code will get applied, just the stuff that are pushed into the embedded console via `push_vars` function mentioned earlier.
 
 
 ## External scripts
