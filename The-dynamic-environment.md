@@ -63,7 +63,7 @@ The `CmdUtils.run_script` function is provided to solve just that. The provided 
 ```
 CmdUtils.run_script('scripts/test_script.py', globals(), locals())
 ```
-Note that `globals()` and `locals()` are passed parameters. Without those the script wouldn't have access to all the things the embedded console has access to. So after running the script not much happens, but we now have access to the `TestScript` class. If you look into `scripts/test_script.py' it's a class that prints "hello world" when initialized and returns and addition of to parameters when run using the `run` function. So now in the embedded console we can do:
+Note that `globals()` and `locals()` are passed parameters. Without those the script wouldn't have access to all the things the embedded console has access to. So after running the script not much happens, but we now have access to the `TestScript` class. If you look into `scripts/test_script.py` it's a class that prints "hello world" when initialized and returns and addition of to parameters when run using the `run` function. So now in the embedded console we can do:
 ```
 ret = TestScript().run(3, 6)
 ret
