@@ -9,7 +9,7 @@ We look at 3 things in this tutorial:
 
 The embedded console is basically a Jupyter Notebook widget that has the following two magic commands set `load_ext autoreload` and `autoreload 2`. They are really called "magic commands". More info regarding that can be found [here](https://ipython.org/ipython-doc/3/config/extensions/autoreload.html)
 
-The `push_vars` function allows to push variables part of the analyzer's code into the embedded console. So basically it allows the analyzer to access its insides - if that makes sense. A bunch of variables are pushed in run.py when the analyzer first starts - see `update_gui` function for what exactly gets pushed. If you need to access analyzer internals that are not available, this how you would make it available.
+The `push_vars` function allows to push variables part of the analyzer's code into the embedded console. So basically it allows the analyzer to access its insides - if that makes sense. A bunch of variables are pushed in run.py when the analyzer first starts - see `update_gui` function for what exactly gets pushed. If you need to access analyzer internals that are not available, this how you would make them available.
 
 As an example, one of the variables pushed is `timeline`, which is the timeline displayed on the bottom. Other than being able to access a bunch of things pertaining to the `Timeline` object that aren't really necessary, you can also set the current time of the beatmap displayed through it. Go ahead and load a beatmap, then adjust the time with `timeline.timeline_marker.setPos(1000)` where `1000` is time in ms. You can create a little animation like this with the provided `tick` function:
 ```
