@@ -70,7 +70,7 @@ For this section of the tutorial, we will visualize the player's hit and aim off
 To start, let's go into the console tab and get the map, replay, and score:
 ```
 map_data = StdMapData.get_aimpoint_data(get_beatmap().hitobjects)
-replay_data = get_replays()[0]
+replay_data = StdReplayData.get_replay_data(get_replays()[0].play_data)
 score_data = StdScoreData.get_score_data(replay_data, map_data)
 ```
 
