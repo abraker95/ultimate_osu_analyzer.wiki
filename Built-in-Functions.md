@@ -63,21 +63,21 @@ This lists all the built-in functions available in the Embedded console.
 
 ## StdMapData
 
-`StdMapData.get_map_data(std_hitobject)` - Converts beatmap data into raw aimpoint data. Format of the data is the following numpy array structure:
+`StdMapData.get_map_data(std_hitobject)` - Converts beatmap data into raw aimpoint data. Format of the data is the following pandas structure:
 ```
-[
-    [ 
-        [ time, pos ],
-        [ time, pos ],
-        ... N score points
-    ],
-    [ 
-        [ time, pos ],
-        [ time, pos ],
-        ...  N score points
-    ],
-    ... N hitobjects
-]
+                        time      x      y  type  object
+hitobject aimpoint                                      
+0         0            557.0  300.0  324.0   1.0     1.0
+          1            558.0  300.0  324.0   3.0     1.0
+1         0            693.0  300.0  196.0   1.0     1.0
+          1            694.0  300.0  196.0   3.0     1.0
+2         0            829.0  410.0  260.0   1.0     2.0
+                     ...    ...    ...   ...     ...
+652       1         150952.0  460.0  112.0   3.0     2.0
+653       0         151059.0  256.0  216.0   1.0     1.0
+          1         151060.0  256.0  216.0   3.0     1.0
+655       0         153059.0  256.0  192.0   1.0     1.0
+          1         153060.0  256.0  192.0   3.0     1.0
 ```
 
 `StdMapData.get_data_before(hitobject_data, time)` -
@@ -129,12 +129,18 @@ This lists all the built-in functions available in the Embedded console.
 ## StdReplayData
 `StdReplayData.get_event_data(replay_events)` - Given replay event data from the Replay object, returns replay data with the following structure:
 ```
-[
-    [ time, x_pos, y_pos, m1, m2, k1, k2, smoke ],
-    [ time, x_pos, y_pos, m1, m2, k1, k2, smoke ],
-    [ time, x_pos, y_pos, m1, m2, k1, k2, smoke ],
-    ...  N events
-]
+         time         x         y  m1  m2  k1  k2  smoke
+0       -1217  120.5313  168.5313   1   0   0   0      0
+1       -1213  119.1250  168.5313   2   0   0   0      0
+2       -1196  117.2500  169.0000   2   0   0   0      0
+3       -1179  116.3125  169.0000   2   0   0   0      0
+4       -1178  116.3125  169.0000   2   1   0   1      0
+      ...       ...       ...  ..  ..  ..  ..    ...
+11434  153438  250.3750  185.4063   0   0   0   0      0
+11435  153455  246.6250  185.4063   0   0   0   0      0
+11436  153469  243.8125  185.4063   0   0   0   0      0
+11437  153488  240.0625  191.5000   0   0   0   0      0
+11438  153505  237.2500  193.8438   0   0   0   0      0
 ```
 
 `StdReplayData.press_start_times(replay_data, key=None)` - Returns:
@@ -182,14 +188,20 @@ Tuple with indices in event_data where a press ends and timings where press ends
 
 ## StdScoreData
 
-`StdScoreData.get_score_data(replay_data, map_data)` - 
+`StdScoreData.get_score_data(replay_data, map_data)` - pandas object; ex:
 ```
-[
-    [ time, (cursor_pos_x, cursor_pos_y), hit_offset, (pos_offset_x, pos_offset_y), hitobject_idx ],
-    [ time, (cursor_pos_x, cursor_pos_y), hit_offset, (pos_offset_x, pos_offset_y), hitobject_idx ],
-    [ time, (cursor_pos_x, cursor_pos_y), hit_offset, (pos_offset_x, pos_offset_y), hitobject_idx ],
-    ...  N events
-]
+     replay_t     map_t  replay_x  replay_y       map_x       map_y  type  action  map_idx
+0       568.0     557.0  301.9375  340.0938  300.000000  324.000000   0.0     1.0      0.0
+1       677.0     693.0  289.2813  185.4063  300.000000  196.000000   0.0     1.0      1.0
+2       806.0     829.0  410.6875  261.3438  410.000000  260.000000   0.0     1.0      2.0
+3       919.0     897.0  351.1563  262.7500  413.714286  260.000000   1.0     3.0      2.0
+4       949.0     966.0  346.9375  265.5625  336.000000  260.000000   0.0     1.0      3.0
+..        ...       ...       ...       ...         ...         ...   ...     ...      ...
+977  150791.0  150737.0  292.5625  155.4063   55.993911  115.684851   1.0     3.0    651.0
+978  150844.0  150845.0  371.7813  156.8125  364.000000  164.000000   0.0     1.0    652.0
+979  151009.0  150952.0  267.7188  213.5313  460.000000  112.000000   1.0     3.0    652.0
+980  151058.0  151059.0  258.8125  221.0313  256.000000  216.000000   0.0     1.0    653.0
+981  153089.0  153059.0  277.5625  184.4688  256.000000  192.000000   0.0     1.0    655.0
 ```
 
 `StdScoreData.tap_offset_mean(score_data)` - 
