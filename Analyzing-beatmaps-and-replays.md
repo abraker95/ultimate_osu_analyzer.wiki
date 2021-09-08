@@ -65,6 +65,31 @@ Each file has a function that provides an entry point to deal with data. The fol
 * score_data.py - `score_data = get_score_data(replay_data, map_data)`
 * score_metrics.py - `mass_score_data = get_per_hitobject_score_data([ score_data, ... ])`
 
+The data returned by those functions is a pandas data type with annotated columns. Each column is accessible as you would access a dictionary. For example, consider `map_data` is the following:
+```
+                        time      x      y  type  object
+hitobject aimpoint                                      
+0         0            557.0  300.0  324.0   1.0     1.0
+          1            558.0  300.0  324.0   3.0     1.0
+1         0            693.0  300.0  196.0   1.0     1.0
+          1            694.0  300.0  196.0   3.0     1.0
+2         0            829.0  410.0  260.0   1.0     2.0
+                     ...    ...    ...   ...     ...
+652       1         150952.0  460.0  112.0   3.0     2.0
+653       0         151059.0  256.0  216.0   1.0     1.0
+          1         151060.0  256.0  216.0   3.0     1.0
+655       0         153059.0  256.0  192.0   1.0     1.0
+          1         153060.0  256.0  192.0   3.0     1.0
+```
+
+To access the time column, simply do `map_data['time']`. The two columns on the left, `hitobject` and `aimpoint` are index columns. Data can be indexed in various ways: 
+* `map_data['time'][:, 0]` - gives the time of first aimpoint of each hit object (if it exists)
+* `map_data['time'][:, 1]` - gives the time of second aimpoint of each hit object (if it exists)
+* `map_data[['x', 'y']]` - gives just the `x` and `y` columns
+* `map_data.max(level=0)` - gives all data for last aimpoint of each hitobject
+
+## Visualizing the data
+
 For this section of the tutorial, we will visualize the player's hit and aim offsets.
 
 To start, let's go into the console tab and get the map, replay, and score:
