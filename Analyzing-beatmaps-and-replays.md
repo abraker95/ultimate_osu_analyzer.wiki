@@ -76,8 +76,9 @@ score_data = StdScoreData.get_score_data(replay_data, map_data)
 
 Now lets separate hit offset data and aim offset data into their own parts:
 ```
-hitoffset_data = score_data[:, 2]
-aimoffset_data = score_data[:, 3]
+hitoffset_data_t = score_data['replay_t'] - score_data['map_t']
+aimoffset_data_x = score_data['replay_x'] - score_data['max_x']
+aimoffset_data_y = score_data['replay_y'] - score_data['map_y']
 ```
 
 Using matpltlib, we can graph the hitoffset data as a histogram plot:
@@ -91,11 +92,6 @@ plt.show()
 
 ![](https://i.imgur.com/OfxbsBX.png)
 
-Some minor processing needs to be done with the aimoffset data, however because they are returned as an array of `array([ ###, ### ])` types. The following will separate out the x and y components into their own arrays:
-```
-import numpy as np
-aimoffset_data = np.dstack(aimoffset_data)[0]
-```
 
 Now we can plot the points as a scatter plot:
 ```
@@ -110,7 +106,7 @@ fig, ax = plt.subplots()
 ax.add_artist(matplotlib.patches.Circle((0, 0), radius=cs_px, color='#8080FE', fill=False))
 
 # Draw points
-plt.scatter(aimoffset_data[0], aimoffset_data[1], s=1)
+plt.scatter(aimoffset_data_x, aimoffset_data_y, s=1)
 plt.title('Aim offsets')
 
 plt.xlim(-cs_px*1.5, cs_px*1.5)
