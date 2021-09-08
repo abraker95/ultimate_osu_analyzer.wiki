@@ -63,7 +63,7 @@ This lists all the built-in functions available in the Embedded console.
 
 ## StdMapData
 
-`StdMapData.get_aimpoint_data(std_hitobject)` - Converts beatmap data into raw aimpoint data. Format of the data is the following numpy array structure:
+`StdMapData.get_map_data(std_hitobject)` - Converts beatmap data into raw aimpoint data. Format of the data is the following numpy array structure:
 ```
 [
     [ 
