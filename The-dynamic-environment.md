@@ -58,11 +58,17 @@ win = pyqtgraph.GraphicsWindow(title='Graph')
 win.resize(1000, 600)
 
 # Plot and show the graph
-hit_offset_plot = win.addPlot(title='Speed Difficilty', x=speed_diff[0], y=speed_diff[1], pen='y')
+hit_offset_plot = win.addPlot(title='Speed Difficulty').plot()
+hit_offset_plot.setData(x=speed_diff[0], y=speed_diff[1], pen='y')
 win.show()
 ```
 
-Try changing the number of hitobjects that get speed depends on, changing `np.ones(10)` to `np.ones(20)`, for example. Despite you doing this, the graph has not changed. That is because the data doesn't calculate on its own. You will have to run the `speed_difficulty` function again and add the graph again. This applies for every time you make a change in code.
+Try changing the number of hitobjects that get speed depends on, changing `np.ones(10)` to `np.ones(20)`, for example. Despite you doing this, the graph has not changed. That is because the data doesn't calculate on its own. You will have to run the `speed_difficulty` function again and set the data:
+```
+speed_diff = speed_difficulty(map_data)
+hit_offset_plot.setData(x=speed_diff[0], y=speed_diff[1], pen='y')
+```
+This applies for every time you make a change in code.
 
 Even though you are requiring to run the calculation over again, it still beats restarting the analyzer for every big or small code change. Do note not everything you change in the code will get applied, just the stuff that are pushed into the embedded console via `push_vars` function mentioned earlier.
 
