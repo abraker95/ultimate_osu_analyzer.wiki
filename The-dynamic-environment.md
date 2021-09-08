@@ -84,8 +84,7 @@ CmdUtils.run_script('scripts/test_script.py', globals(), locals())
 Note that `globals()` and `locals()` are passed parameters. Without those the script wouldn't have access to all the things the embedded console has access to. So after running the script not much happens, but we now have access to the `TestScript` class. If you look into `scripts/test_script.py` it's a class that prints "hello world" when initialized and returns and addition of to parameters when run using the `run` function. So now in the embedded console we can do:
 ```py
 ret = TestScript().run(3, 6)
-ret
 ```
-and it will display `9`
+and it will display `hello world`
 
 It is recommended to create your script as a class to lower chances there might be conflicts in variable names. If there are, you may accidentally overwrite or use an unintended variable. Much like the speed difficulty function we created earlier, you will have to reload the script via `CmdUtils.run_script` every time you make a change to it.
