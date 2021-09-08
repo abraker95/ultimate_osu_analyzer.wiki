@@ -58,7 +58,7 @@ The list of graphing options we saw is not the complete list of what is availabl
 * score_metrics.py - Analysis on bulk-replay score data
 
 Each file has a function that provides an entry point to deal with data. The following are functions that get data needed to deal with analysis:
-* map_data.py - `map_data = StdMapData.get_aimpoint_data(get_beatmap().hitobjects)`
+* map_data.py - `map_data = StdMapData.get_map_data(get_beatmap().hitobjects)`
 * map_metrics.py - `map_data`
 * replay_data.py - `replay_data = get_replays()[n]`, where n is the nth replay. It is best to just get the replay code via option found by right clicking on the replay in the replay tab.
 * replay_metrics.py - `replay_data`
@@ -69,7 +69,7 @@ For this section of the tutorial, we will visualize the player's hit and aim off
 
 To start, let's go into the console tab and get the map, replay, and score:
 ```
-map_data = StdMapData.get_aimpoint_data(get_beatmap().hitobjects)
+map_data = StdMapData.get_map_data(get_beatmap().hitobjects)
 replay_data = StdReplayData.get_replay_data(get_replays()[0].play_data)
 score_data = StdScoreData.get_score_data(replay_data, map_data)
 ```
