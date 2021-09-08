@@ -87,4 +87,4 @@ ret = TestScript().run(3, 6)
 ```
 and it will display `hello world`
 
-It is recommended to create your script as a class to lower chances there might be conflicts in variable names. If there are, you may accidentally overwrite or use an unintended variable. Much like the speed difficulty function we created earlier, you will have to reload the script via `CmdUtils.run_script` and create a new instance every time you make a change to it.
+It is recommended to create your script as a class to lower chances there might be conflicts in variable names. If there are, you may accidentally overwrite or use an unintended variable. Much like the speed difficulty function we created earlier, you will have to reload the script via `CmdUtils.run_script` and create a new class instance every time you make a change to it.
