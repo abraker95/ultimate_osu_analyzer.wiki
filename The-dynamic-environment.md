@@ -45,7 +45,7 @@ difficulty = np.convolve(dt, np.ones(10), 'same')
 
 Despite that we just added this function in the file, we can already access it in the embedded console! Let's see what it looks like. In the embedded console do:
 ```
-map_data = StdMapData.get_aimpoint_data(get_beatmap().hitobjects)
+map_data = StdMapData.get_map_data(get_beatmap().hitobjects)
 speed_diff = StdMapMetrics.speed_difficulty(map_data)
 add_graph_2d_data('speed diff', speed_diff, temporal=True, plot_type=1)
 ```
