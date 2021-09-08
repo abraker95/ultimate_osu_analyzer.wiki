@@ -88,6 +88,8 @@ To access the time column, simply do `map_data['time']`. The two columns on the 
 * `map_data[['x', 'y']]` - gives just the `x` and `y` columns
 * `map_data.max(level=0)` - gives all data for last aimpoint of each hitobject
 
+For more info, refer to pandas [indexing and selecting data page](https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html). Advanced data selection might require google searches including the term "multiindex"
+
 ## Visualizing the data
 
 For this section of the tutorial, we will visualize the player's hit and aim offsets.
