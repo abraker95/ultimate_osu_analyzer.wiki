@@ -35,7 +35,7 @@ def speed_difficulty(hitobject_data=[]):
     dt = 1000/np.diff(t)
     
     difficulty = # ???
-    return t[:], difficulty
+    return t[:-1], difficulty
 ```
 
 We return `t[1:]` so we can later graph it to see what it looks like through time. Since we took the delta (difference between each value), there is one less value in the `dt` array which would be used to calculate difficulty. Let's say speed difficulty depends on how long the speed is sustained for, basically speed strains. Let's say the last 10 notes determine the speed difficulty. So we have:
@@ -47,7 +47,19 @@ Despite that we just added this function in the file, we can already access it i
 ```
 map_data = StdMapData.get_map_data(get_beatmap().hitobjects)
 speed_diff = StdMapMetrics.speed_difficulty(map_data)
-add_graph_2d_data('speed diff', speed_diff, temporal=True, plot_type=1)
+```
+
+Now we will use pyqtgraph to visualize the data. We will import pyqtgraph, set up a window, and draw the plot:
+```
+import pyqtgraph
+
+# Set up the window
+win = pyqtgraph.GraphicsWindow(title='Graph')
+win.resize(1000, 600)
+
+# Plot and show the graph
+hit_offset_plot = win.addPlot(title='Speed Difficilty', x=speed_diff[0], y=speed_diff[1], pen='y')
+win.show()
 ```
 
 Now head over to the Graphs tab and see what it looks like. Try changing the number of hitobjects that get speed depends on, changing `np.ones(10)` to `np.ones(20)`, for example. Despite you doing this, the graph has not changed. That is because the data doesn't calculate on its own. You will have to run the `speed_difficulty` function again and add the graph again. This applies for every time you make a change in code.
